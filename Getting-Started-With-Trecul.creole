@@ -1,0 +1,72 @@
+This document describes how to get started building and using Trecul.  It details all of the prerequisites you'll need to install on your system as well as the build process itself.
+
+== CMake ==
+In order to configure and build Trecul you will need to install the makefile generator tool CMake.  To build Trecul you'll need to get CMake version 2.8 or higher.  If CMake is not already installed on your system you get it from http://www.cmake.org.
+
+== Third Party Libraries ==
+Trecul uses a collection of third party libraries that you'll need to have available on your system.  In some cases these libraries perform a critical role and are required by Trecul.  In other cases, the libraries are associated with well defined features only.   
+
+=== ANTLR ===
+Trecul uses the ANTLR v3 parser generator internally.  You'll need to get the libantlr3c runtime library to use with Trecul.  Trecul requires version 3.2 or higher.  ANTLR v3 can be downloaded from http://www.antlr.org.  Note that unless you are doing development on Trecul and modifying grammar files you do not need ANTLR v3 itself, you only need the C runtime library.
+
+=== Boost ===
+The Boost C++ libraries are used throughout the Trecul code base and are a basic requirement.  Trecul requires Boost 1.74 or higher.  Trecul uses not only the header-only Boost libraries but several of the libraries that require separate compilation (e.g. Boost.Filesystem, Boost.Thread, Boost.ProgramOptions).  Boost libraries can be downloaded from http://www.boost.org and most Linux distributions have Boost packages.  In some cases, you'll need to find a special repository to get a proper Boost version.
+
+=== Hadoop ===
+Trecul uses Hadoop in a few different ways.  On the one hand, Trecul provides components for reading from and writing data to an HDFS file system.  On the other hand, Trecul has an integration with Hadoop Pipes that allows one to run Trecul dataflows as map and reduce tasks within a Hadoop cluster.  Trecul requires Hadoop 0.21.  To use Hadoop, Trecul also requires a Java runtime to installed on the system.  You can download Hadoop from http://hadoop.apache.org.  Hadoop support is optional.  If Hadoop is detected on your system but you do not want to build with it use the option -DCMAKE_DISABLE_FIND_PACKAGE_HADOOP=TRUE.
+
+=== LLVM ===
+Trecul use JIT compilation extensively in its runtime system and uses LLVM for that purpose.  Trecul requires LLVM 13.0 ONLY at this time.   Note that LLVM must be compiled with RTTI enabled in order to be used by Trecul.
+
+=== uriparser ===
+Trecul use the uriparser library that you can find at http://uriparser.sourceforge.net.
+
+=== zlib ===
+Trecul uses the libz library for gzip compression and decompression.  Most Linux systems should libz installed or have packages you can install.   If necessary you can download zlib from http://www.zlib.net.
+
+== Downloading Trecul ==
+Currently, the Trecul project does not create binary distributions hence you'll have to download source code and build Trecul in order to use it.  To do this, you'll need to have Git installed (e.g. on Ubuntu or Debian {{{apt-get install git-core}}}), cd into an appropriate directory and 
+
+{{{
+git clone git@github.com:akamai-tech/trecul.git trecul
+}}}
+
+This will create a copy of the repository in the directory trecul.
+
+== Configuring Trecul ==
+Prior to building Trecul, you must first use CMake to configure your environment.  Configuration comprises determination of type of build (debug or release), location of libraries and headers and other environmental concerns.  
+
+=== Running CMake from the command line ===
+
+Assuming that you have checked out the git repository and changed directories into root of the project, you can configure your build by running 
+
+{{{
+$ cmake .
+}}}
+
+In this case, cmake will create Makefiles in the current directory and all necessary subdirectories.  These instructions generate an in-tree build in which all files that are generated are put into the same directories that contain the sources.  That is often an unpleasant and error prone if one is doing development on Trecul, so if you are planning on doing development you are better off doing and out of tree build.  In that case, you create a directory outside of the source tree and {{{cd}}} into that directory.  From that directory you invoke CMake as before but passing the path to the sources as a command line argument.
+
+{{{
+$ cmake path-to-Trecul-source-tree
+}}}
+
+=== CMake variables to help you find libraries ===
+
+When you run CMake to configure your build, CMake will examine your system and try to find all of the required third party libraries.  If it fails to find any of the required libraries the configuration step will fail and you'll be unable to build Trecul.  When you have a library on your system and CMake can't find it, it is probably because it is not in any of the default locations that CMake searches (e.g. /usr, /usr/local, etc. on a Unix system).  If this happens to you, then you can always add directory paths to the CMake search by setting the CMake variable CMAKE_PREFIX_PATH when you invoke CMake.  In addition, for the case of Hadoop and Java, CMake will examine the directories in your HADOOP_HOME and JAVA_HOME environment variables respectively to locate the Hadoop libraries and the Java Native Interface library.  Hadoop is an optional dependency of Trecul, so if Hadoop is not present of detected on the system Trecul will continue to build.  If you want to make sure that Trecul builds without Hadoop support even if detected the invoke cmake thusly
+
+{{{
+$ cmake path-to-Trecul-source-tree -DCMAKE_DISABLE_FIND_PACKAGE_HADOOP=TRUE
+}}}
+
+
+== Building Trecul ==
+Assuming that you have successfully configured your build area, build Trecul should now be as simple as 
+
+{{{
+$ make
+}}}
+Note that after a successful build, you can run the Trecul unit tests by running
+
+{{{
+$ make test
+}}}
