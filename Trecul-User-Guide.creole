@@ -48,6 +48,11 @@ Note that TQL currently does not support either Unicode or collation sequence on
 |OR|Logical OR|
 | +|Binary addition|
 | *|Binary multiplication|
+|>>|Subnet contains operator|
+|>>=|Subnet contains or equals operator|
+|<<|Subnet contained by operator|
+|<<=|Subnet contained by operaor|
+|&&|Symmetric subnet contains or equals operator|
 
 === Builtin Functions ===
 
@@ -60,6 +65,7 @@ TQL expressions can use the following functions.
 |dayofweek|Returns the day of the week (1-7 with Sunday being 1)|
 |dayofyear|Returns the day of the year (1-366)|
 |exp|Calculates the exponential base e.|
+|family|Returns IP family (4 or 6) of IP or CIDR datatype|
 |from_unixtime|Converts from number of seconds since 1970-01-01 UTC to a DATETIME |
 |greatest|Calculates the largest value among its arguments|
 |julian_day|Returns the Julian Day of a DATE |
@@ -68,6 +74,7 @@ TQL expressions can use the following functions.
 |length|Returns the length of a string|
 |lower|Converts a string to lower case|
 |ltrim|Strips whitespace from the beginning of a string|
+|masklen|Returns prefix length of IP or CIDR datatype (IPV4 values have masklen 32 and IPV6 values masklen 128)|
 |md5|Calculates the MD5 checksum of its argument|
 |month|Returns the month of a date (1-12)|
 |rtrim|Strips whitespace from the end of a string|
