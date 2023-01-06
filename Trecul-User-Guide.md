@@ -170,10 +170,10 @@ Example 1)
 The copy operator appends a new field to an existing record stream.  This uses the record alias ```input``` to glob all of the input fields of the source.
 
 ```
-g = [[generate|Generate]][output="RECORDCOUNT AS a", numRecords=10];
-square_of_a = [[copy|Copy]][output="input.*, a*a AS square_of_a"];
+g = generate[output="RECORDCOUNT AS a", numRecords=10];
+square_of_a = copy[output="input.*, a*a AS square_of_a"];
 g -> square_of_a;
-[[devNull|DevNull]][];
+devNull[];
 square_of_a -> devNull;
 ```
 
@@ -181,16 +181,16 @@ Example 2)
 Make multiple copies of an input stream.  Note that the number of output arrows from the copy operator should equal the number of output arguments provided.  The output argument associated with a given arrow is determined by the position of the argument in the operator argument list and the declared order of the output arrow of the operator.
 
 ```
-g = [[generate|Generate]][output="RECORDCOUNT AS a, RECORDCOUNT AS b", numRecords=10];
-square_of_a_cube_of_b = [[copy|Copy]][output="a, a*a AS square_of_a", output="b, b*b*b AS cube_of_b"];
+g = generate[output="RECORDCOUNT AS a, RECORDCOUNT AS b", numRecords=10];
+square_of_a_cube_of_b = copy[output="a, a*a AS square_of_a", output="b, b*b*b AS cube_of_b"];
 g -> square_of_a_cube_of_b;
-p1 = [[print|Print]][];
-p2 = [[print|Print]][];
+p1 = print[];
+p2 = print[];
 square_of_a_cube_of_b->p1;
 square_of_a_cube_of_b->p2;
-d1 = [[devNull|DevNull]][];
+d1 = devNull[];
 p1 -> d1;
-d2 = [[devNull|DevNull]][];
+d2 = devNull[];
 p2 -> d2;
 ```
 
@@ -209,21 +209,21 @@ Example 1)
 A filter operator with a ```where``` predicate:
 
 ```
-f = [[filter|Filter]][where="a>100 AND 'blahblah'=strField"];
+f = filter[where="a>100 AND 'blahblah'=strField"];
 ```
 
 Example 2)
 A filter operator returning the first 10000 records of a stream:
 
 ```
-f = [[filter|Filter]][limit=10000];
+f = filter[limit=10000];
 ```
 
 Example 3)
 A filter operator that returns the first 10 records that obey a predicate:
 
 ```
-f = [[filter|Filter]][where="a>100 AND 'blahblah'=strField", limit=10];
+f = filter[where="a>100 AND 'blahblah'=strField", limit=10];
 ```
 
 ### Generate 
@@ -234,8 +234,8 @@ Example 1)
 This example creates 5 records, each with an BIGINT field named a and an INTEGER field named b:
 
 ```
-g = [[generate|Generate]][output="RECORDCOUNT * 2 AS a, CAST(RECORDCOUNT AS INTEGER) AS b", numRecords=5];<br>
-d = [[devNull|DevNull]][];<br>
+g = generate[output="RECORDCOUNT * 2 AS a, CAST(RECORDCOUNT AS INTEGER) AS b", numRecords=5];<br>
+d = devNull[];<br>
 g -> d;
 ```
 
@@ -252,10 +252,10 @@ Example 1)
 Compute the SUM of and INTEGER quantity with a single sorted BIGINT group key and a single non-sorted BIGINT group key:
 
 ```
-a = [[generate|Generate]][program="RECORDCOUNT AS ignore, RECORDCOUNT/5 AS a, RECORDCOUNT % 2 AS b, CAST(RECORDCOUNT AS INTEGER) AS c", numRecords=23];
+a = generate[program="RECORDCOUNT AS ignore, RECORDCOUNT/5 AS a, RECORDCOUNT % 2 AS b, CAST(RECORDCOUNT AS INTEGER) AS c", numRecords=23];
 b = group_by[sortKey="a", hashKey="b", output="a, b, SUM(c) AS total"];
-c = [[print|Print]][numRecords=10];
-d = [[devNull|DevNull]][];
+c = print[numRecords=10];
+d = devNull[];
 a -> b;
 b -> c;
 c -> d;
@@ -273,10 +273,10 @@ Example 1)
 Compute the SUM of an INTEGER quantity with a single BIGINT group key:
 
 ```
-a = [[generate|Generate]][program="RECORDCOUNT AS ignore, RECORDCOUNT/5 AS a, CAST(RECORDCOUNT AS INTEGER) AS b", numRecords=23];
+a = generate[program="RECORDCOUNT AS ignore, RECORDCOUNT/5 AS a, CAST(RECORDCOUNT AS INTEGER) AS b", numRecords=23];
 b = hash_group_by[key="a", output="a, SUM(b) AS total"];
-c = [[print|Print]][numRecords=10];
-d = [[devNull|DevNull]][];
+c = print[numRecords=10];
+d = devNull[];
 a -> b;
 b -> c;
 c -> d;
@@ -355,19 +355,19 @@ Example 1)
 
 The following prints the first 5 records in a stream:
 
-```p = [[print|Print]][];```
+```p = print[];```
 
 Example 2)
 
 The following prints the first 20 records in a stream:
 
-```p = [[print|Print]][limit=20];```
+```p = print[limit=20];```
 
 Example 3)
 
 The following prints the 0th, 2nd and 4th records in a stream:
 
-```p = [[print|Print]][limit=3, printFrequency=2];```
+```p = print[limit=3, printFrequency=2];```
 
 ### Read 
 
@@ -395,11 +395,11 @@ Example 1)
 Sort a data stream on a single BIGINT key:
 
 ```
-a = [[generate|Generate]][program="RECORDCOUNT AS ignore, 100000-RECORDCOUNT/5 AS a, CAST(RECORDCOUNT AS INTEGER) AS b", numRecords=23];
-b = [[sort|Sort]][key="a"];
-c = [[sort_group_by|Sort Group By]][key="a", output="a, SUM(b) AS total"];
-d = [[print|Print]][numRecords=10];
-e = [[devNull|DevNull]][];
+a = generate[program="RECORDCOUNT AS ignore, 100000-RECORDCOUNT/5 AS a, CAST(RECORDCOUNT AS INTEGER) AS b", numRecords=23];
+b = sort[key="a"];
+c = sort_group_by[key="a", output="a, SUM(b) AS total"];
+d = print[numRecords=10];
+e = devNull[];
 a -> b;
 b -> c;
 c -> d;
@@ -418,10 +418,10 @@ Example 1)
 Compute the SUM of and INTEGER quantity with a single BIGINT group key:
 
 ```
-a = [[generate|Generate]][program="RECORDCOUNT AS ignore, RECORDCOUNT/5 AS a, CAST(RECORDCOUNT AS INTEGER) AS b", numRecords=23];
-b = [[sort_group_by|Sort Group By]][key="a", output="a, SUM(b) AS total"];
-c = [[print|Print]][numRecords=10];
-d = [[devNull|DevNull]][];
+a = generate[program="RECORDCOUNT AS ignore, RECORDCOUNT/5 AS a, CAST(RECORDCOUNT AS INTEGER) AS b", numRecords=23];
+b = sort_group_by[key="a", output="a, SUM(b) AS total"];
+c = print[numRecords=10];
+d = devNull[];
 a -> b;
 b -> c;
 c -> d;
@@ -437,8 +437,8 @@ Example 1)
 The switch operator routes all records with the field ```a``` an even value to the 0-th port and those with an odd value to the 1st port.
 
 ```
-g = [[generate|Generate]][output="CAST(RECORDCOUNT AS INTEGER) AS a", numRecords=10];
-route = [[switch|Switch]][on="a % 2"];
+g = generate[output="CAST(RECORDCOUNT AS INTEGER) AS a", numRecords=10];
+route = switch[on="a % 2"];
 g -> route;
 c1 = copy[output="a, '0th port' AS tag"];
 route -> c1;
