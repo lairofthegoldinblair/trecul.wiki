@@ -51,7 +51,7 @@ Note that TQL currently does not support either Unicode or collation sequence on
 |>>|Subnet contains operator|
 |>>=|Subnet contains or equals operator|
 |<<|Subnet contained by operator|
-|<<=|Subnet contained by operaor|
+|<<=|Subnet contained by or equals operaor|
 |&&|Symmetric subnet contains or equals operator|
 
 === Builtin Functions ===
