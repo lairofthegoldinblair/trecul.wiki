@@ -240,7 +240,7 @@ g -> d;
 ```
 
 ### Group By 
-The ```group_by``` calculates aggregate quantities using a hash table algorithm.
+The ```group_by``` calculates aggregate quantities using a hybrid of sorting and hash table algorithm.
 
 #### Arguments 
 * ```hashKey``` specifies a group by key that will be hashed.  Multiple keys may be specified.
