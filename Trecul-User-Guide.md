@@ -348,7 +348,7 @@ The print operator is used for debugging purposes and outputs a number of record
 
 #### Arguments 
 * ```limit``` is an INTEGER value that sets the maximum number of records to print.  
-* ```printFrequency``` is an INTEGER value that tells the operator print every ```Nth``` record.  
+* ```printFrequency``` is an INTEGER value that tells the operator print every ```N```<sup>th</sup> record.  
 * ```where``` is a predicate that must be matched in order print a record.  
 
 Example 1)
