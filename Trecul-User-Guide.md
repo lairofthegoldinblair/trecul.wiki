@@ -227,7 +227,7 @@ f = filter[where="a>100 AND 'blahblah'=strField", limit=10];
 ```
 
 ### Generate 
-The generate operator is used to synthesize data using TQL expressions.  The generate operator creates a number of output records specified by the argument ```numRecords```.  Each output record evaluates a list of TQL expressions that may reference the value of an Int64 valued loop counter variable ```RECORDCOUNT``` that varies from 0 to ```numRecords-1```.  The select list is specified using the ```output``` argument.
+The generate operator is used to synthesize data using TQL expressions.  The generate operator creates a number of output records specified by the argument ```numRecords```.  Each output record evaluates a list of TQL expressions that may reference the value of an BIGINT valued loop counter variable ```RECORDCOUNT``` that varies from 0 to ```numRecords-1```.  The select list is specified using the ```output``` argument.
 
 Example 1)
 
@@ -344,7 +344,7 @@ The map operator receives input from the Hadoop Map/Reduce framework.  It parses
 * ```formatFile``` is a file containing the field definition of the records in the data file.  
 
 ### Print 
-The print operator is used for debugging purposes and outputs a number of records (tab-delimited fields and newline delimited records) to standard output.  By default the print operator outputs 5 records but that number may be configured using the argument ```limit```.  The print operator may also be configured to print every ```Nth``` record by using the ```printFrequency``` argument.
+The print operator is used for debugging purposes and outputs a number of records (tab-delimited fields and newline delimited records) to standard output.  By default the print operator outputs 5 records but that number may be configured using the argument ```limit```.  The print operator may also be configured to print every ```N```<sup>th<\sup> record by using the ```printFrequency``` argument.
 
 #### Arguments 
 * ```limit``` is an INTEGER value that sets the maximum number of records to print.  
