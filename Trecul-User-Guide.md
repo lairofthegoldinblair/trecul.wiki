@@ -136,29 +136,29 @@ The following is the list of operators that are available in Trecul.
 | Name | Description|
 | ------------- | ------------- |
 |[copy](#copy)|Make 1 or more copies of an input stream applying TQL expressions as desired|
-|[[devNull|#DevNull]]|Consumes data from an input stream|
-|[[filter|#Filter]]|Filters a data stream using an predicate|
-|[[generate|#Generate]]|Create a data stream by mapping TQL expressions over stream of integer values|
-|[[group_by|#Group By]]|Calculate aggregate functions by a combination of hashing over group keys and scanning sorted group keys|
-|[[hash_group_by|#Hash Group By]]|Calculate aggregate functions by hashing over group keys|
-|[[hash_join|#Hash Join]]|Inner equijoin of two data streams using a hash table for one input|
-|[[hash_full_outer_join|#Hash Full Outer Join]]|Perform a full outer join of two streams using hashing|
-|[[hash_left_outer_join|#Hash Left Outer Join]]|Perform an outer join of two streams using hashing|
-|[[hash_right_anti_semi_join|#Hash Right Anti Semi Join]]|Perform an anti-semi join (NOT EXISTS/NOT IN) of two streams using hashing|
-|[[hash_right_outer_join|#Hash Right Outer Join]]|Perform an outer join of two streams using hashing|
-|[[hash_right_semi_join|#Hash Right Semi Join]]|Perform an semi join (EXISTS/IN) of two streams using hashing|
-|[[map|#Map]]|Read data from the Hadoop Map/Reduce framework.|
+|[devNull](#DevNull)|Consumes data from an input stream|
+|[filter](#filter)|Filters a data stream using an predicate|
+|[generate](#Generate)|Create a data stream by mapping TQL expressions over stream of integer values|
+|[group_by](#Group By)|Calculate aggregate functions by a combination of hashing over group keys and scanning sorted group keys|
+|[hash_group_by](#Hash Group By)|Calculate aggregate functions by hashing over group keys|
+|[hash_join](#Hash Join)|Inner equijoin of two data streams using a hash table for one input|
+|[hash_full_outer_join](#Hash Full Outer Join)|Perform a full outer join of two streams using hashing|
+|[hash_left_outer_join](#Hash Left Outer Join)|Perform an outer join of two streams using hashing|
+|[hash_right_anti_semi_join](#Hash Right Anti Semi Join)|Perform an anti-semi join (NOT EXISTS/NOT IN) of two streams using hashing|
+|[hash_right_outer_join](#Hash Right Outer Join)|Perform an outer join of two streams using hashing|
+|[hash_right_semi_join](#Hash Right Semi Join)|Perform an semi join (EXISTS/IN) of two streams using hashing|
+|[map](#Map)|Read data from the Hadoop Map/Reduce framework.|
 |merge_join|Inner equijoin of two sorted data streams using merging|
-|[[print|#Print]]|Send a number of records from a stream to standard output|
-|[[read|#Read]]|Read and parse data from an HDFS or local filesystem|
+|[print](#Print)|Send a number of records from a stream to standard output|
+|[read](#Read)|Read and parse data from an HDFS or local filesystem|
 |reduce|Read reduce input in a dataflow reduce task|
-|[[sort|#Sort]]|Sort a data stream on a given set of fields|
-|[[sort_group_by|#Sort Group By]]|Calculate aggregate functions of a sorted (or grouped) input stream|
+|[sort](#Sort)|Sort a data stream on a given set of fields|
+|[sort_group_by](#Sort Group By)|Calculate aggregate functions of a sorted (or grouped) input stream|
 |sort_merge|Merge sorted data streams in a sort preserving way|
 |unpivot|TODO|
-|[[switch|#Switch]]|Branches a data stream based on an INTEGER valued routing function|
-|[[union_all|#union_all]]|Unordered merge of multiple data streams without performing deduplication|
-|[[write|#Write]]|Write data to an HDFS or local filesystem|
+|[switch](#Switch)|Branches a data stream based on an INTEGER valued routing function|
+|[union_all](#union_all)|Unordered merge of multiple data streams without performing deduplication|
+|[write](#Write)|Write data to an HDFS or local filesystem|
 
 ### Copy 
 The copy operator is used to create forks in a dataflow.  The ```output``` argument of the copy operator is a select list that determines the format of a copy.  The number of output argument specifications must equal the number of output arrows of the operator in the graph.  It may be useful to use the copy operator with only a single output in those cases where one only wishes to create new fields or project out existing fields from a stream.
