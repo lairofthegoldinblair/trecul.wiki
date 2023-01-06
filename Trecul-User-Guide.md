@@ -117,7 +117,7 @@ There are 2 kinds of statements that one uses when building graphs.  The first t
 Example 1) Create a operator of type ```filter``` with name ```f``` and provide it the argument ```where``` with value ```t1w4 > 1 AND t3w4 > 0```.
 
 ```
-f = [[filter|Filter]][where="t1w4 > 1 AND t3w4 > 0"];
+f = [filter](#filter)[where="t1w4 > 1 AND t3w4 > 0"];
 ```
 
 Operators in a dataflow graph have inputs and outputs that are called ports.  Ports between operators in a dataflow graph are connected by ```arrows```.
