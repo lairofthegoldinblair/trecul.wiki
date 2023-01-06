@@ -135,7 +135,7 @@ The following is the list of operators that are available in Trecul.
 
 | Name | Description|
 | ------------- | ------------- |
-|[copy](https://github.com/lairofthegoldinblair/trecul/wiki/Trecul-User-Guide#copy)|Make 1 or more copies of an input stream applying TQL expressions as desired|
+|[copy](#copy)|Make 1 or more copies of an input stream applying TQL expressions as desired|
 |[[devNull|#DevNull]]|Consumes data from an input stream|
 |[[filter|#Filter]]|Filters a data stream using an predicate|
 |[[generate|#Generate]]|Create a data stream by mapping TQL expressions over stream of integer values|
