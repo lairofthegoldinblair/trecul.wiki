@@ -344,7 +344,7 @@ The map operator receives input from the Hadoop Map/Reduce framework.  It parses
 * ```formatFile``` is a file containing the field definition of the records in the data file.  
 
 ### Print 
-The print operator is used for debugging purposes and outputs a number of records (tab-delimited fields and newline delimited records) to standard output.  By default the print operator outputs 5 records but that number may be configured using the argument ```limit```.  The print operator may also be configured to print every ```N```<sup>th<\sup> record by using the ```printFrequency``` argument.
+The print operator is used for debugging purposes and outputs a number of records (tab-delimited fields and newline delimited records) to standard output.  By default the print operator outputs 5 records but that number may be configured using the argument ```limit```.  The print operator may also be configured to print every ```N```<sup>th</sup> record by using the ```printFrequency``` argument.
 
 #### Arguments 
 * ```limit``` is an INTEGER value that sets the maximum number of records to print.  
