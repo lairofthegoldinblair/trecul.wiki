@@ -7,7 +7,7 @@ In order to configure and build Trecul you will need to install the makefile gen
 Trecul uses a collection of third party libraries that you'll need to have available on your system.  In some cases these libraries perform a critical role and are required by Trecul.  In other cases, the libraries are associated with well defined features only.   
 
 === ANTLR ===
-Trecul uses the ANTLR v3 parser generator internally.  You'll need to get the libantlr3c runtime library to use with Trecul.  Trecul requires version 3.2 or higher.  ANTLR v3 can be downloaded from http://www.antlr.org.  Note that unless you are doing development on Trecul and modifying grammar files you do not need ANTLR v3 itself, you only need the C runtime library.
+Trecul uses the ANTLR v3 parser generator internally.  You'll need to get the libantlr3c runtime library to use with Trecul.  Trecul requires version 3.4.  ANTLR v3 can be downloaded from http://www.antlr.org.  Note that unless you are doing development on Trecul and modifying grammar files you do not need ANTLR v3 itself, you only need the C runtime library.
 
 === Boost ===
 The Boost C++ libraries are used throughout the Trecul code base and are a basic requirement.  Trecul requires Boost 1.74 or higher.  Trecul uses not only the header-only Boost libraries but several of the libraries that require separate compilation (e.g. Boost.Filesystem, Boost.Thread, Boost.ProgramOptions).  Boost libraries can be downloaded from http://www.boost.org and most Linux distributions have Boost packages.  In some cases, you'll need to find a special repository to get a proper Boost version.
