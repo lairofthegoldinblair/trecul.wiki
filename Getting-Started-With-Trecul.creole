@@ -16,13 +16,16 @@ The Boost C++ libraries are used throughout the Trecul code base and are a basic
 Trecul uses Hadoop in a few different ways.  On the one hand, Trecul provides components for reading from and writing data to an HDFS file system.  On the other hand, Trecul has an integration with Hadoop Pipes that allows one to run Trecul dataflows as map and reduce tasks within a Hadoop cluster.  Trecul requires Hadoop 0.21.  To use Hadoop, Trecul also requires a Java runtime to installed on the system.  You can download Hadoop from http://hadoop.apache.org.  Hadoop support is optional.  If Hadoop is detected on your system but you do not want to build with it use the option -DCMAKE_DISABLE_FIND_PACKAGE_HADOOP=TRUE.
 
 === LLVM ===
-Trecul use JIT compilation extensively in its runtime system and uses LLVM for that purpose.  Trecul requires LLVM 15.0.7 ONLY at this time.   Note that LLVM must be compiled with RTTI enabled in order to be used by Trecul.
+Trecul use JIT compilation extensively in its runtime system and uses LLVM for that purpose.  Trecul requires LLVM 18.1.8 ONLY at this time.   Note that LLVM must be compiled with RTTI enabled in order to be used by Trecul.
 
 === uriparser ===
 Trecul use the uriparser library that you can find at http://uriparser.sourceforge.net.
 
 === zlib ===
 Trecul uses the libz library for gzip compression and decompression.  Most Linux systems should libz installed or have packages you can install.   If necessary you can download zlib from http://www.zlib.net.
+
+=== ZStandard ===
+Trecul uses the libzstd library for zstd compression and decompression.  Most Linux systems should libzstd installed or have packages you can install.   If necessary you can download and build zstd from http://facebook.github.io/zstd/.
 
 == Downloading Trecul ==
 Currently, the Trecul project does not create binary distributions hence you'll have to download source code and build Trecul in order to use it.  To do this, you'll need to have Git installed (e.g. on Ubuntu or Debian {{{apt-get install git-core}}}), cd into an appropriate directory and 
