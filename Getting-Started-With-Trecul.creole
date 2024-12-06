@@ -19,7 +19,7 @@ Trecul uses Hadoop in a few different ways.  On the one hand, Trecul provides co
 Trecul use JIT compilation extensively in its runtime system and uses LLVM for that purpose.  Trecul requires LLVM 18.1.8 ONLY at this time.   Note that LLVM must be compiled with RTTI enabled in order to be used by Trecul.
 
 === uriparser ===
-Trecul use the uriparser library that you can find at http://uriparser.sourceforge.net.
+Trecul use the uriparser library that you can find at https://github.com/uriparser/uriparser.
 
 === zlib ===
 Trecul uses the libz library for gzip compression and decompression.  Most Linux systems should libz installed or have packages you can install.   If necessary you can download zlib from http://www.zlib.net.
