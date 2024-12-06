@@ -37,7 +37,7 @@ git clone git@github.com:lairofthegoldinblair/trecul.git trecul
 This will create a copy of the repository in the directory trecul.
 
 == Configuring Trecul ==
-Prior to building Trecul, you must first use CMake to configure your environment.  Configuration comprises determination of type of build (debug or release), location of libraries and headers and other environmental concerns.  
+Prior to building Trecul, you must first use CMake to configure your environment.  Configuration comprises determination of type of build (debug or release), location of libraries and headers and other environmental concerns.  Building Trecul requires a C++17 compiler.
 
 === Running CMake from the command line ===
 
