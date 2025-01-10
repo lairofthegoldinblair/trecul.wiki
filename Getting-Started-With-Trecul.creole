@@ -88,3 +88,25 @@ d = devNull[];
 p -> d;
 EOF
 }}}
+
+To try out Trecul running in multithreaded mode
+{{{
+$ ads-df --partitions 4 --file - <<EOF
+g = generate[output="'Hello World from partition ' + CAST(PARTITION AS VARCHAR) + '!' as greeting", limit=1];
+p = print[];
+g -> p;
+d = devNull[];
+p -> d;
+EOF
+}}}
+
+To try out Trecul running in multiprocess mode
+{{{
+$ mpiexec -host localhost,localhost,localhost,localhost ads-df --file - <<EOF
+g = generate[output="'Hello World from partition ' + CAST(PARTITION AS VARCHAR) + '!' as greeting", limit=1];
+p = print[];
+g -> p;
+d = devNull[];
+p -> d;
+EOF
+}}}
