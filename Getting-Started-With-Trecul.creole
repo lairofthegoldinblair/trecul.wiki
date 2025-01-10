@@ -76,3 +76,15 @@ Note that after a successful build, you can run the Trecul unit tests by running
 {{{
 $ make test
 }}}
+
+== Hello World ==
+To try out Trecul running sequentially
+{{{
+$ ads-df --file - <<EOF
+g = generate[output="'Hello World!' as greeting", limit=1];
+p = print[];
+g -> p;
+d = devNull[];
+p -> d;
+EOF
+}}}
