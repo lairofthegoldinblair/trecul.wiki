@@ -19,7 +19,7 @@ Trecul uses Hadoop in a few different ways.  On the one hand, Trecul provides co
 Trecul use JIT compilation extensively in its runtime system and uses LLVM for that purpose.  Trecul requires LLVM 18.1.8 ONLY at this time.   Note that LLVM must be compiled with RTTI enabled in order to be used by Trecul.
 
 === MPICH ===
-Trecul has an optional dependency on MPICH (https://www.mpich.org).   Trecul programs can run as parallel data flows in an MPICH cluster when invoked by mpiexec.   If an MPI installation is detected on your system but you do not want to build with it use the option -DCMAKE_DISABLE_FIND_PACKAGE_MPI=TRUE.
+Trecul has an optional dependency on MPICH (https://www.mpich.org).   Trecul programs can run as parallel data flows in an MPICH cluster when invoked by mpiexec.  MPI functionality is not as mature as other parts of Trecul and it is best to think of it as being somewhat experimental.  In particular, Trecul is only know to work with MPICH at the moment.   Other MPI distributions such as Open MPI will almost certainly not work correctly yet. If an MPI installation is detected on your system (e.g. an Open MPI distribution) but you do not want to build with it use the option -DCMAKE_DISABLE_FIND_PACKAGE_MPI=TRUE.
 
 === uriparser ===
 Trecul use the uriparser library that you can find at https://github.com/uriparser/uriparser.
